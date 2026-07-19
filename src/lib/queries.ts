@@ -1,0 +1,69 @@
+export const ABOUT_QUERY = `*[_type == "about"][0]{
+  tagline,
+  headline,
+  philosophy,
+  stats[]{
+    number,
+    label
+  },
+  skills[]{
+    category,
+    items
+  },
+  experience[]{
+    role,
+    company,
+    period
+  },
+  socialLinks[]{
+    platform,
+    url
+  }
+}`;
+
+export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc){
+  _id,
+  title,
+  "slug": slug.current,
+  category,
+  description,
+  coverImage,
+  tags,
+  liveUrl,
+  githubUrl
+}`;
+
+export const PROJECT_BY_SLUG_QUERY = `*[_type == "project" && slug.current == $slug][0]{
+  _id,
+  title,
+  "slug": slug.current,
+  category,
+  description,
+  coverImage,
+  images,
+  tags,
+  liveUrl,
+  githubUrl,
+  body
+}`;
+
+export const POSTS_QUERY = `*[_type == "post"] | order(publishedAt desc){
+  _id,
+  title,
+  "slug": slug.current,
+  excerpt,
+  coverImage,
+  publishedAt,
+  tags
+}`;
+
+export const POST_BY_SLUG_QUERY = `*[_type == "post" && slug.current == $slug][0]{
+  _id,
+  title,
+  "slug": slug.current,
+  excerpt,
+  coverImage,
+  publishedAt,
+  tags,
+  body
+}`;

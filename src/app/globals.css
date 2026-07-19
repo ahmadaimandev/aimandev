@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #F8F9FA;
+  --color-foreground: #1A1A1E;
+  --color-charcoal: #1A1A1E;
+  --color-gray: #6E6E73;
+  --color-border-soft: #E5E5EA;
+  --color-mint: #00F2A9;
+  --color-mint-light: #E6FFF6;
+  --color-mint-dark: #008F63;
+  --color-white-pure: #FFFFFF;
+  --font-sans: var(--font-plus-jakarta);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Pulse animation for status dot */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 242, 169, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(0, 242, 169, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 242, 169, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s infinite;
+}
+
+/* Glassmorphism navbar */
+.glass-nav {
+  background-color: rgba(248, 249, 250, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+/* Bento grid card hover */
+.bento-card {
+  border: 1px solid var(--color-border-soft);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+}
+
+/* Project card image zoom */
+.card-img-wrap {
+  overflow: hidden;
+  background-color: #f4f4f6;
+}
+
+.card-img-wrap img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-group:hover .card-img-wrap img {
+  transform: scale(1.03);
+}
+
+/* Arrow button */
+.arrow-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-border-soft);
+  background-color: var(--color-white-pure);
+  color: var(--color-charcoal);
+  transition: all 0.3s ease;
+}
+
+.card-group:hover .arrow-btn {
+  background-color: var(--color-charcoal);
+  color: var(--color-white-pure);
+  transform: rotate(-45deg);
+}
+
+/* Email giant link */
+.email-giant-link {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.04em;
+  border-bottom: 2px solid var(--color-charcoal);
+  padding-bottom: 5px;
+  transition: opacity 0.2s;
+}
+
+.email-giant-link:hover {
+  opacity: 0.8;
+}
+
+.email-giant-link svg {
+  transition: transform 0.3s ease;
+}
+
+.email-giant-link:hover svg {
+  transform: translateX(10px);
+}
+
+/* Back to top button */
+.btn-back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border-soft);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.btn-back-to-top:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-white-pure);
+  border-color: var(--color-charcoal);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .email-giant-link {
+    font-size: 1.8rem;
+  }
+}
+
+/* Themed scrollbar — WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-border-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-mint);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mint-dark);
+}
+
+/* Themed scrollbar — Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-mint) var(--color-border-soft);
+}
