@@ -124,7 +124,9 @@ export default function ProjectsPageClient({
 
         {filtered.length === 0 && (
           <p className="py-20 text-center text-gray">
-            No projects found in this category.
+            {activeFilter === "all"
+              ? "No projects yet. Check back soon!"
+              : "No projects found in this category."}
           </p>
         )}
       </div>

@@ -2,22 +2,57 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { PortableText, type PortableTextBlock } from "@portabletext/react";
+import { sanityClient, urlFor } from "@/lib/sanity";
+import { PROJECT_BY_SLUG_QUERY, PROJECTS_QUERY } from "@/lib/queries";
+import type { SanityImageSource } from "@sanity/image-url";
 
 interface ProjectDetail {
+  _id: string;
   title: string;
   slug: string;
   category: string;
   description: string;
-  coverImage?: string;
-  images?: string[];
+  coverImage?: SanityImageSource;
+  images?: SanityImageSource[];
   tags?: string[];
   liveUrl?: string;
   githubUrl?: string;
-  body?: { children?: { text?: string }[] }[];
+  body?: PortableTextBlock[];
+}
+
+function getCoverUrl(image: SanityImageSource): string {
+  return urlFor(image).width(1200).height(675).url();
+}
+
+function getGalleryUrl(image: SanityImageSource): string {
+  return urlFor(image).width(1200).height(675).url();
+}
+
+async function getProject(slug: string): Promise<ProjectDetail | null> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return null;
+    return await sanityClient.fetch(PROJECT_BY_SLUG_QUERY, { slug });
+  } catch {
+    return null;
+  }
+}
+
+async function getAllProjectSlugs(): Promise<string[]> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return [];
+    const projects = await sanityClient.fetch<{ slug: string }[]>(PROJECTS_QUERY);
+    return projects.map((p) => p.slug);
+  } catch {
+    return [];
+  }
 }
 
 const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
   "saas-interface-layer": {
+    _id: "1",
     title: "SaaS Interface Layer",
     slug: "saas-interface-layer",
     category: "web",
@@ -28,8 +63,10 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     githubUrl: "https://github.com",
     body: [
       {
+        _type: "block",
         children: [
           {
+            _type: "span",
             text: "This project was born from the need to simplify complex SaaS dashboards. I focused on creating a modular component system that allows teams to compose dashboards without sacrificing visual consistency.",
           },
         ],
@@ -37,6 +74,7 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     ],
   },
   "aura-design-system": {
+    _id: "2",
     title: "Aura Design System",
     slug: "aura-design-system",
     category: "design",
@@ -46,8 +84,10 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     liveUrl: "https://example.com",
     body: [
       {
+        _type: "block",
         children: [
           {
+            _type: "span",
             text: "Aura was designed to be the single source of truth for product teams. Every color, spacing unit, and component behavior is documented and codified for seamless developer handoff.",
           },
         ],
@@ -55,6 +95,7 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     ],
   },
   "ecommerce-platform": {
+    _id: "3",
     title: "E-Commerce Platform",
     slug: "ecommerce-platform",
     category: "web",
@@ -65,6 +106,7 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     githubUrl: "https://github.com",
   },
   "creative-agency-rebrand": {
+    _id: "4",
     title: "Creative Agency Rebrand",
     slug: "creative-agency-rebrand",
     category: "design",
@@ -75,8 +117,12 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
   },
 };
 
-export function generateStaticParams() {
-  return Object.keys(PLACEHOLDER_PROJECTS).map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const sanitySlugs = await getAllProjectSlugs();
+  const allSlugs = [
+    ...new Set([...sanitySlugs, ...Object.keys(PLACEHOLDER_PROJECTS)]),
+  ];
+  return allSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -85,7 +131,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = PLACEHOLDER_PROJECTS[slug];
+  const project = (await getProject(slug)) ?? PLACEHOLDER_PROJECTS[slug];
   return {
     title: project?.title ?? "Project",
     description: project?.description,
@@ -98,7 +144,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = PLACEHOLDER_PROJECTS[slug];
+  const project = (await getProject(slug)) ?? PLACEHOLDER_PROJECTS[slug];
 
   if (!project) {
     return (
@@ -117,6 +163,10 @@ export default async function ProjectDetailPage({
       </section>
     );
   }
+
+  const coverUrl = project.coverImage
+    ? getCoverUrl(project.coverImage)
+    : null;
 
   return (
     <section className="border-t border-border-soft bg-white-pure pt-24 pb-20">
@@ -180,10 +230,10 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Cover image */}
-        {project.coverImage ? (
+        {coverUrl ? (
           <div className="overflow-hidden rounded-2xl border border-border-soft">
             <Image
-              src={project.coverImage}
+              src={coverUrl}
               alt={project.title}
               width={1200}
               height={675}
@@ -198,13 +248,55 @@ export default async function ProjectDetailPage({
         )}
 
         {/* Body text */}
-        {project.body && (
+        {project.body && project.body.length > 0 && (
           <div className="prose prose-lg mt-12 max-w-none">
-            {project.body.map((block, i) => (
-              <p key={i} className="text-gray leading-relaxed">
-                {block.children?.map((child) => child.text).join("")}
-              </p>
-            ))}
+            <PortableText
+              value={project.body}
+              components={{
+                block: {
+                  normal: ({ children }) => (
+                    <p className="mb-6 leading-relaxed text-gray">
+                      {children}
+                    </p>
+                  ),
+                  h2: ({ children }) => (
+                    <h2 className="mt-12 mb-4 text-2xl font-bold text-charcoal">
+                      {children}
+                    </h2>
+                  ),
+                  h3: ({ children }) => (
+                    <h3 className="mt-8 mb-3 text-xl font-bold text-charcoal">
+                      {children}
+                    </h3>
+                  ),
+                  blockquote: ({ children }) => (
+                    <blockquote className="my-6 border-l-4 border-mint-dark pl-6 text-gray italic">
+                      {children}
+                    </blockquote>
+                  ),
+                },
+                marks: {
+                  strong: ({ children }) => (
+                    <strong className="font-bold text-charcoal">
+                      {children}
+                    </strong>
+                  ),
+                  em: ({ children }) => (
+                    <em className="italic">{children}</em>
+                  ),
+                  link: ({ children, value }) => (
+                    <a
+                      href={value?.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-mint-dark underline underline-offset-4 hover:text-charcoal"
+                    >
+                      {children}
+                    </a>
+                  ),
+                },
+              }}
+            />
           </div>
         )}
 
@@ -217,7 +309,7 @@ export default async function ProjectDetailPage({
                 className="overflow-hidden rounded-2xl border border-border-soft"
               >
                 <Image
-                  src={img}
+                  src={getGalleryUrl(img)}
                   alt={`${project.title} screenshot ${i + 1}`}
                   width={1200}
                   height={675}
