@@ -64,6 +64,8 @@ export const about = defineType({
             defineField({ name: "role", type: "string", title: "Role" }),
             defineField({ name: "company", type: "string", title: "Company" }),
             defineField({ name: "period", type: "string", title: "Period" }),
+            defineField({ name: "location", type: "string", title: "Location" }),
+            defineField({ name: "current", type: "boolean", title: "Current Role" }),
           ],
         },
       ],

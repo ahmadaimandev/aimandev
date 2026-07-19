@@ -13,7 +13,9 @@ export const ABOUT_QUERY = `*[_type == "about"][0]{
   experience[]{
     role,
     company,
-    period
+    period,
+    location,
+    current
   },
   socialLinks[]{
     platform,
