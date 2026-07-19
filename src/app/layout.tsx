@@ -42,7 +42,7 @@ export default function RootLayout({
     <html lang="en" className={`${plusJakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 bg-white-pure">{children}</main>
         <Footer />
         <BackToTop />
       </body>

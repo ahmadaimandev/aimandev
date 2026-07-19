@@ -51,7 +51,7 @@ export default function BlogListClient({
   const posts = initialPosts ?? PLACEHOLDER_POSTS;
 
   return (
-    <section className="border-t border-border-soft pt-32 pb-24">
+    <section className="border-t border-border-soft pt-24 pb-24">
       <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
         <motion.div

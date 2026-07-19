@@ -89,6 +89,9 @@ export default function ProjectsPageClient({
             <h2 className="mt-2 text-4xl font-bold tracking-tight text-charcoal sm:text-5xl">
               Aesthetics meet function.
             </h2>
+            <p className="mt-4 max-w-2xl text-lg text-gray">
+              Web apps, design systems, and things I&apos;ve built.
+            </p>
           </div>
           <div className="flex gap-2">
             {FILTERS.map((f) => (
