@@ -1,6 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { about } from "./schemaTypes/about";
+import { homepage } from "./schemaTypes/homepage";
 import { project } from "./schemaTypes/project";
 import { post } from "./schemaTypes/post";
 
@@ -11,6 +12,6 @@ export default defineConfig({
   dataset: "production",
   plugins: [structureTool()],
   schema: {
-    types: [about, project, post],
+    types: [about, homepage, project, post],
   },
 });

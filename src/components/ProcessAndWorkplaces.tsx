@@ -12,6 +12,23 @@ const ICONS: Record<string, React.ElementType> = {
   Rocket,
 };
 
+interface ProcessStep {
+  title?: string;
+  description?: string;
+  icon?: string;
+}
+
+interface Workplace {
+  name?: string;
+  abbr?: string;
+  logo?: string | { asset?: { url?: string } };
+}
+
+interface ProcessAndWorkplacesProps {
+  processSteps?: ProcessStep[];
+  workplaces?: Workplace[];
+}
+
 const fadeUp = {
   hidden: { y: 30, opacity: 0 },
   visible: (i: number) => ({
@@ -25,7 +42,33 @@ const fadeUp = {
   }),
 };
 
-export default function ProcessAndWorkplaces() {
+function getWorkplaceLogo(logo: Workplace["logo"]): string {
+  if (!logo) return "";
+  if (typeof logo === "string") return logo;
+  return logo.asset?.url ?? "";
+}
+
+export default function ProcessAndWorkplaces({
+  processSteps: sanitySteps,
+  workplaces: sanityWorkplaces,
+}: ProcessAndWorkplacesProps) {
+  const steps =
+    sanitySteps && sanitySteps.length > 0
+      ? sanitySteps
+      : PROCESS_STEPS.map((s) => ({
+          title: s.title,
+          description: s.description,
+          icon: s.icon,
+        }));
+  const workplaces =
+    sanityWorkplaces && sanityWorkplaces.length > 0
+      ? sanityWorkplaces
+      : WORKPLACES.map((w) => ({
+          name: w.name,
+          abbr: w.abbr,
+          logo: w.logo,
+        }));
+
   return (
     <section className="border-t border-border-soft py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -47,9 +90,9 @@ export default function ProcessAndWorkplaces() {
             </h2>
 
             <div className="space-y-0">
-              {PROCESS_STEPS.map((step, i) => {
-                const Icon = ICONS[step.icon];
-                const isLast = i === PROCESS_STEPS.length - 1;
+              {steps.map((step, i) => {
+                const Icon = ICONS[step.icon ?? ""] ?? Code;
+                const isLast = i === steps.length - 1;
                 return (
                   <div key={step.title} className="flex gap-5">
                     {/* Dot + connector line */}
@@ -98,24 +141,31 @@ export default function ProcessAndWorkplaces() {
             </h2>
 
             <div className="grid grid-cols-2 gap-4">
-              {WORKPLACES.map((workplace) => (
-                <div
-                  key={workplace.abbr}
-                  className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border-soft bg-background p-5 transition-all hover:border-charcoal"
-                >
-                  <Image
-                    src={workplace.logo}
-                    alt={workplace.name}
-                    width={80}
-                    height={40}
-                    className="h-10 w-auto object-contain"
-                    unoptimized
-                  />
-                  <span className="text-center text-[11px] leading-tight text-gray">
-                    {workplace.name}
-                  </span>
-                </div>
-              ))}
+              {workplaces.map((wp) => {
+                const logoUrl = getWorkplaceLogo(wp.logo);
+                return (
+                  <div
+                    key={wp.abbr}
+                    className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border-soft bg-background p-5 transition-all hover:border-charcoal"
+                  >
+                    {logoUrl ? (
+                      <Image
+                        src={logoUrl}
+                        alt={wp.name ?? ""}
+                        width={80}
+                        height={40}
+                        className="h-10 w-auto object-contain"
+                        unoptimized
+                      />
+                    ) : (
+                      <div className="h-10 w-20 rounded bg-border-soft" />
+                    )}
+                    <span className="text-center text-[11px] leading-tight text-gray">
+                      {wp.name}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         </div>

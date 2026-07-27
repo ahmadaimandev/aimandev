@@ -23,6 +23,36 @@ export const ABOUT_QUERY = `*[_type == "about"][0]{
   }
 }`;
 
+export const HOMEPAGE_QUERY = `*[_type == "homepage"][0]{
+  heroBadge,
+  heroHeadline,
+  heroSubtext,
+  philosophyQuote,
+  philosophyBody,
+  philosophyAuthor,
+  processSteps[]{
+    title,
+    description,
+    icon
+  },
+  workplaces[]{
+    name,
+    abbr,
+    logo
+  }
+}`;
+
+export const ABOUT_HOMEPAGE_QUERY = `*[_type == "about"][0]{
+  stats[]{
+    number,
+    label
+  },
+  skills[]{
+    category,
+    items
+  }
+}`;
+
 export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc){
   _id,
   title,

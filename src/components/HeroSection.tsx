@@ -3,7 +3,32 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  badge?: string;
+  headline?: string;
+  subtext?: string;
+}
+
+const DEFAULTS = {
+  badge: "Building aesthetic & functional digital products",
+  headline: "Design That Captivates. Apps That Perform.",
+  subtext:
+    "I'm a UI/UX Designer & Full-Stack Developer focused on delivering premium, aesthetically-driven web experiences with smooth interactions and clean code.",
+};
+
+export default function HeroSection({
+  badge,
+  headline,
+  subtext,
+}: HeroSectionProps) {
+  const b = badge || DEFAULTS.badge;
+  const h = headline || DEFAULTS.headline;
+  const s = subtext || DEFAULTS.subtext;
+
+  const [mainPart, italicPart] = h.includes(". ")
+    ? h.split(". ", 2)
+    : [h, ""];
+
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
       {/* Ambient glow */}
@@ -18,7 +43,7 @@ export default function HeroSection() {
           className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border-soft bg-white-pure px-5 py-2.5 text-sm font-medium shadow-sm"
         >
           <span className="h-2 w-2 rounded-full bg-mint animate-pulse-ring" />
-          Building aesthetic & functional digital products
+          {b}
         </motion.div>
 
         {/* Headline */}
@@ -28,8 +53,15 @@ export default function HeroSection() {
           transition={{ duration: 1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="mb-6 text-5xl font-bold leading-tight tracking-tight text-charcoal sm:text-6xl md:text-7xl"
         >
-          Design That Captivates.{" "}
-          <span className="font-normal italic text-gray">Apps That Perform.</span>
+          {mainPart}
+          {italicPart && (
+            <>
+              .{" "}
+              <span className="font-normal italic text-gray">
+                {italicPart}
+              </span>
+            </>
+          )}
         </motion.h1>
 
         {/* Subtext */}
@@ -39,9 +71,7 @@ export default function HeroSection() {
           transition={{ duration: 1, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mb-10 max-w-2xl text-lg text-gray"
         >
-          I&apos;m a UI/UX Designer &amp; Full-Stack Developer focused on delivering
-          premium, aesthetically-driven web experiences with smooth interactions
-          and clean code.
+          {s}
         </motion.p>
 
         {/* CTA buttons */}

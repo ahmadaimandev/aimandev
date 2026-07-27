@@ -4,6 +4,24 @@ import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { SKILLS, STATS } from "@/lib/constants";
 
+interface SkillCategory {
+  category?: string;
+  items?: string[];
+}
+
+interface Stat {
+  number?: string;
+  label?: string;
+}
+
+interface BentoGridProps {
+  skills?: SkillCategory[];
+  stats?: Stat[];
+  philosophyQuote?: string;
+  philosophyBody?: string;
+  philosophyAuthor?: string;
+}
+
 const fadeUp = {
   hidden: { y: 30, opacity: 0 },
   visible: (i: number) => ({
@@ -17,7 +35,34 @@ const fadeUp = {
   }),
 };
 
-export default function BentoGrid() {
+function getSkillsByCategory(
+  skills: SkillCategory[],
+  category: string
+): string[] {
+  const found = skills.find(
+    (s) => s.category?.toLowerCase() === category.toLowerCase()
+  );
+  return found?.items ?? [];
+}
+
+export default function BentoGrid({
+  skills: sanitySkills,
+  stats: sanityStats,
+  philosophyQuote,
+  philosophyBody,
+  philosophyAuthor,
+}: BentoGridProps) {
+  const techStack = sanitySkills?.length
+    ? getSkillsByCategory(sanitySkills, "tech")
+    : SKILLS.techStack;
+  const design = sanitySkills?.length
+    ? getSkillsByCategory(sanitySkills, "design")
+    : SKILLS.design;
+  const devops = sanitySkills?.length
+    ? getSkillsByCategory(sanitySkills, "devops")
+    : SKILLS.devops;
+  const stats = sanityStats?.length ? sanityStats : STATS;
+
   return (
     <section id="about" className="border-t border-border-soft py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -51,18 +96,17 @@ export default function BentoGrid() {
             <div>
               <Quote className="mb-4 text-mint" size={40} />
               <h3 className="mb-3 text-xl font-bold leading-snug text-charcoal">
-                My philosophy is simple: minimalism doesn&apos;t mean empty — it
-                means enough.
+                {philosophyQuote ||
+                  "My philosophy is simple: minimalism doesn\u2019t mean empty \u2014 it means enough."}
               </h3>
               <p className="text-gray">
-                I believe every pixel must serve a purpose. The combination of
-                UI/UX design understanding and technical coding expertise allows
-                me to build products with zero compromise on quality.
+                {philosophyBody ||
+                  "I believe every pixel must serve a purpose. The combination of UI/UX design understanding and technical coding expertise allows me to build products with zero compromise on quality."}
               </p>
             </div>
             <div className="mt-6 border-t border-border-soft pt-4">
               <span className="text-sm font-bold text-charcoal">
-                AimanDev — Developer &amp; Designer
+                {philosophyAuthor || "AimanDev \u2014 Developer &amp; Designer"}
               </span>
             </div>
           </motion.div>
@@ -80,7 +124,7 @@ export default function BentoGrid() {
               Achievements
             </span>
             <div className="my-6">
-              {STATS.map((stat) => (
+              {stats.map((stat) => (
                 <div key={stat.label}>
                   <h2 className="mb-1 text-5xl font-bold text-charcoal">
                     {stat.number}
@@ -107,7 +151,7 @@ export default function BentoGrid() {
               Tech Stack
             </span>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SKILLS.techStack.map((skill) => (
+              {techStack.map((skill) => (
                 <span
                   key={skill}
                   className="rounded-full border border-border-soft bg-white-pure px-3.5 py-1.5 text-xs font-medium text-charcoal"
@@ -131,7 +175,7 @@ export default function BentoGrid() {
               Design
             </span>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SKILLS.design.map((skill) => (
+              {design.map((skill) => (
                 <span
                   key={skill}
                   className="rounded-full border border-border-soft bg-white-pure px-3.5 py-1.5 text-xs font-medium text-charcoal"
@@ -155,7 +199,7 @@ export default function BentoGrid() {
               DevOps
             </span>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SKILLS.devops.map((skill) => (
+              {devops.map((skill) => (
                 <span
                   key={skill}
                   className="rounded-full border border-border-soft bg-white-pure px-3.5 py-1.5 text-xs font-medium text-charcoal"

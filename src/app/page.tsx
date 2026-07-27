@@ -1,41 +1,111 @@
-"use client";
+import { sanityClient } from "@/lib/sanity";
+import {
+  HOMEPAGE_QUERY,
+  ABOUT_HOMEPAGE_QUERY,
+  PROJECTS_QUERY,
+  POSTS_QUERY,
+} from "@/lib/queries";
+import HomePageClient from "@/components/HomePageClient";
 
-import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
-import SplashScreen from "@/components/SplashScreen";
-import HeroSection from "@/components/HeroSection";
-import BentoGrid from "@/components/BentoGrid";
-import FeaturedWorkAndPosts from "@/components/FeaturedWorkAndPosts";
-import ProcessAndWorkplaces from "@/components/ProcessAndWorkplaces";
-import ContactSection from "@/components/ContactSection";
+interface HomepageData {
+  heroBadge?: string;
+  heroHeadline?: string;
+  heroSubtext?: string;
+  philosophyQuote?: string;
+  philosophyBody?: string;
+  philosophyAuthor?: string;
+  processSteps?: {
+    title?: string;
+    description?: string;
+    icon?: string;
+  }[];
+  workplaces?: {
+    name?: string;
+    abbr?: string;
+    logo?: string;
+  }[];
+}
 
-const SPLASH_KEY = "splash-seen";
+interface AboutHomepageData {
+  skills?: {
+    category?: string;
+    items?: string[];
+  }[];
+  stats?: {
+    number?: string;
+    label?: string;
+  }[];
+}
 
-export default function Home() {
-  const [showSplash, setShowSplash] = useState(false);
+interface ProjectData {
+  _id: string;
+  title: string;
+  slug: string;
+  category: string;
+  description: string;
+  tags?: string[];
+}
 
-  useEffect(() => {
-    const seen = sessionStorage.getItem(SPLASH_KEY);
-    if (!seen) {
-      setShowSplash(true);
-    }
-  }, []);
+interface PostData {
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  publishedAt: string;
+  tags?: string[];
+}
 
-  const handleSplashComplete = () => {
-    sessionStorage.setItem(SPLASH_KEY, "1");
-    setShowSplash(false);
-  };
+async function getHomepageData(): Promise<HomepageData> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return {};
+    return (await sanityClient.fetch(HOMEPAGE_QUERY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+async function getAboutData(): Promise<AboutHomepageData> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return {};
+    return (await sanityClient.fetch(ABOUT_HOMEPAGE_QUERY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+async function getProjects(): Promise<ProjectData[]> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return [];
+    const all = await sanityClient.fetch<ProjectData[]>(PROJECTS_QUERY);
+    return all.slice(0, 2);
+  } catch {
+    return [];
+  }
+}
+
+async function getPosts(): Promise<PostData[]> {
+  try {
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    if (!projectId) return [];
+    const all = await sanityClient.fetch<PostData[]>(POSTS_QUERY);
+    return all.slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
+export default async function Home() {
+  const [hero, about, projects, posts] = await Promise.all([
+    getHomepageData(),
+    getAboutData(),
+    getProjects(),
+    getPosts(),
+  ]);
 
   return (
-    <>
-      <AnimatePresence>
-        {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
-      </AnimatePresence>
-      <HeroSection />
-      <BentoGrid />
-      <FeaturedWorkAndPosts />
-      <ProcessAndWorkplaces />
-      <ContactSection />
-    </>
+    <HomePageClient hero={hero} about={about} projects={projects} posts={posts} />
   );
 }
