@@ -42,7 +42,18 @@ export const about = defineType({
         {
           type: "object",
           fields: [
-            defineField({ name: "category", type: "string", title: "Category" }),
+            defineField({
+              name: "category",
+              type: "string",
+              title: "Category",
+              options: {
+                list: [
+                  { title: "Tech Stack", value: "tech" },
+                  { title: "Design", value: "design" },
+                  { title: "DevOps", value: "devops" },
+                ],
+              },
+            }),
             defineField({
               name: "items",
               type: "array",

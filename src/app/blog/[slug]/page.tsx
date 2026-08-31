@@ -9,6 +9,8 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanity";
 import { estimateReadTime } from "@/lib/utils";
 
+export const revalidate = 60;
+
 interface Post {
   _id: string;
   title: string;

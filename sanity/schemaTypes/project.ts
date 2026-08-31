@@ -19,17 +19,6 @@ export const project = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "category",
-      title: "Category",
-      type: "string",
-      options: {
-        list: [
-          { title: "Web Application", value: "web" },
-          { title: "Design", value: "design" },
-        ],
-      },
-    }),
-    defineField({
       name: "description",
       title: "Description",
       type: "text",

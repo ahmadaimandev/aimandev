@@ -8,7 +8,6 @@ import { ArrowRight } from "lucide-react";
 interface ProjectCardProps {
   title: string;
   slug: string;
-  category: string;
   description: string;
   coverImage?: string;
   tags?: string[];
@@ -17,11 +16,11 @@ interface ProjectCardProps {
 export default function ProjectCard({
   title,
   slug,
-  category,
   description,
   coverImage,
-  tags = [],
+  tags,
 }: ProjectCardProps) {
+  const safeTags = tags ?? [];
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -47,12 +46,11 @@ export default function ProjectCard({
         </div>
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-sm text-gray">{category === "web" ? "Web Application" : "Design"}</span>
-            <h3 className="mt-1 text-xl font-bold text-charcoal">{title}.</h3>
+            <h3 className="text-xl font-bold text-charcoal">{title}.</h3>
             <p className="mt-1 text-sm text-gray line-clamp-2">{description}</p>
-            {tags.length > 0 && (
+            {safeTags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {tags.slice(0, 4).map((tag) => (
+                {safeTags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs text-gray"

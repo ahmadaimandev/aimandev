@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.sanity.io",
+        hostname: "cdn.sanity.io",
       },
       {
         protocol: "https",

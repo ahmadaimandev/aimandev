@@ -7,11 +7,12 @@ import { sanityClient, urlFor } from "@/lib/sanity";
 import { PROJECT_BY_SLUG_QUERY, PROJECTS_QUERY } from "@/lib/queries";
 import type { SanityImageSource } from "@sanity/image-url";
 
+export const revalidate = 60;
+
 interface ProjectDetail {
   _id: string;
   title: string;
   slug: string;
-  category: string;
   description: string;
   coverImage?: SanityImageSource;
   images?: SanityImageSource[];
@@ -55,7 +56,6 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     _id: "1",
     title: "SaaS Interface Layer",
     slug: "saas-interface-layer",
-    category: "web",
     description:
       "A modern SaaS dashboard designed for clarity and efficiency. Features clean data visualization, responsive layouts, and an intuitive navigation system that scales with complex feature sets.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts"],
@@ -77,7 +77,6 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     _id: "2",
     title: "Aura Design System",
     slug: "aura-design-system",
-    category: "design",
     description:
       "A comprehensive design system built for scalable, consistent UI across multiple platforms. Includes token definitions, component libraries, and usage guidelines.",
     tags: ["Figma", "Design System", "Prototyping"],
@@ -98,7 +97,6 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     _id: "3",
     title: "E-Commerce Platform",
     slug: "ecommerce-platform",
-    category: "web",
     description:
       "Full-stack e-commerce solution with payment integration, inventory management, and real-time analytics dashboard for store owners.",
     tags: ["React", "Node.js", "GraphQL", "Stripe"],
@@ -109,7 +107,6 @@ const PLACEHOLDER_PROJECTS: Record<string, ProjectDetail> = {
     _id: "4",
     title: "Creative Agency Rebrand",
     slug: "creative-agency-rebrand",
-    category: "design",
     description:
       "Complete visual identity overhaul for a leading creative agency, including logo redesign, brand guidelines, and a new web presence built in Next.js.",
     tags: ["Branding", "UI/UX", "Motion Design"],
@@ -182,10 +179,7 @@ export default async function ProjectDetailPage({
 
         {/* Header */}
         <div className="mb-8">
-          <span className="text-sm text-gray">
-            {project.category === "web" ? "Web Application" : "Design"}
-          </span>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-charcoal sm:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-charcoal sm:text-5xl">
             {project.title}.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-gray">

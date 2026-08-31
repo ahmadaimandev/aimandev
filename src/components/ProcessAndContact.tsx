@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { Search, Palette, Code, Rocket } from "lucide-react";
-import { PROCESS_STEPS, WORKPLACES } from "@/lib/constants";
+import { Search, Palette, Code, Rocket, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { PROCESS_STEPS, EMAIL } from "@/lib/constants";
 
 const ICONS: Record<string, React.ElementType> = {
   Search,
@@ -18,15 +18,8 @@ interface ProcessStep {
   icon?: string;
 }
 
-interface Workplace {
-  name?: string;
-  abbr?: string;
-  logo?: string | { asset?: { url?: string } };
-}
-
-interface ProcessAndWorkplacesProps {
+interface ProcessAndContactProps {
   processSteps?: ProcessStep[];
-  workplaces?: Workplace[];
 }
 
 const fadeUp = {
@@ -42,16 +35,9 @@ const fadeUp = {
   }),
 };
 
-function getWorkplaceLogo(logo: Workplace["logo"]): string {
-  if (!logo) return "";
-  if (typeof logo === "string") return logo;
-  return logo.asset?.url ?? "";
-}
-
-export default function ProcessAndWorkplaces({
+export default function ProcessAndContact({
   processSteps: sanitySteps,
-  workplaces: sanityWorkplaces,
-}: ProcessAndWorkplacesProps) {
+}: ProcessAndContactProps) {
   const steps =
     sanitySteps && sanitySteps.length > 0
       ? sanitySteps
@@ -60,17 +46,9 @@ export default function ProcessAndWorkplaces({
           description: s.description,
           icon: s.icon,
         }));
-  const workplaces =
-    sanityWorkplaces && sanityWorkplaces.length > 0
-      ? sanityWorkplaces
-      : WORKPLACES.map((w) => ({
-          name: w.name,
-          abbr: w.abbr,
-          logo: w.logo,
-        }));
 
   return (
-    <section className="border-t border-border-soft py-24">
+    <section id="contact" className="border-t border-border-soft py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left card — Process */}
@@ -124,49 +102,35 @@ export default function ProcessAndWorkplaces({
             </div>
           </motion.div>
 
-          {/* Right card — Workplace logos */}
+          {/* Right card — Contact CTA */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             custom={1}
             variants={fadeUp}
-            className="bento-card rounded-2xl bg-white-pure p-8 lg:col-span-5"
+            className="bento-card flex flex-col justify-center rounded-2xl bg-charcoal p-8 lg:col-span-5"
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-gray">
-              Where I&apos;ve Worked
+            <span className="text-xs font-bold uppercase tracking-widest text-mint">
+              Let&apos;s Talk
             </span>
-            <h2 className="mt-2 mb-10 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
-              Trusted by.
+            <h2 className="mt-2 mb-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Let&apos;s build something amazing together.
             </h2>
-
-            <div className="grid grid-cols-2 gap-4">
-              {workplaces.map((wp) => {
-                const logoUrl = getWorkplaceLogo(wp.logo);
-                return (
-                  <div
-                    key={wp.abbr}
-                    className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border-soft bg-background p-5 transition-all hover:border-charcoal"
-                  >
-                    {logoUrl ? (
-                      <Image
-                        src={logoUrl}
-                        alt={wp.name ?? ""}
-                        width={80}
-                        height={40}
-                        className="h-10 w-auto object-contain"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="h-10 w-20 rounded bg-border-soft" />
-                    )}
-                    <span className="text-center text-[11px] leading-tight text-gray">
-                      {wp.name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+            <p className="mb-8 text-sm leading-relaxed text-white/70">
+              Got a great idea or a product that needs a premium touch? My
+              inbox is always open for new collaborations.
+            </p>
+            <Link
+              href="/contact"
+              className="group inline-flex w-fit items-center gap-2 border-b-2 border-mint pb-1 text-lg font-bold text-white transition-opacity hover:opacity-80"
+            >
+              {EMAIL}
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1.5"
+              />
+            </Link>
           </motion.div>
         </div>
       </div>

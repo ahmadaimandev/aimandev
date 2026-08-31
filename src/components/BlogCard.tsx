@@ -29,8 +29,9 @@ export default function BlogCard({
   excerpt,
   coverImage,
   publishedAt,
-  tags = [],
+  tags,
 }: BlogCardProps) {
+  const safeTags = tags ?? [];
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -65,9 +66,9 @@ export default function BlogCard({
             {excerpt && (
               <p className="mt-1.5 text-sm text-gray line-clamp-2">{excerpt}</p>
             )}
-            {tags.length > 0 && (
+            {safeTags.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {tags.slice(0, 3).map((tag) => (
+                {safeTags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs text-gray"

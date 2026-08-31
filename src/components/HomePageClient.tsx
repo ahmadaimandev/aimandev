@@ -1,15 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence } from "framer-motion";
 import SplashScreen from "@/components/SplashScreen";
 import HeroSection from "@/components/HeroSection";
+import WorkplaceCarousel from "@/components/WorkplaceCarousel";
 import BentoGrid from "@/components/BentoGrid";
 import FeaturedWorkAndPosts from "@/components/FeaturedWorkAndPosts";
-import ProcessAndWorkplaces from "@/components/ProcessAndWorkplaces";
-import ContactSection from "@/components/ContactSection";
+import ProcessAndContact from "@/components/ProcessAndContact";
 
 const SPLASH_KEY = "splash-seen";
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getSplashSnapshot() {
+  return sessionStorage.getItem(SPLASH_KEY) === null;
+}
+
+function getSplashServerSnapshot() {
+  return false;
+}
 
 interface SkillCategory {
   category?: string;
@@ -25,8 +37,8 @@ interface Project {
   _id: string;
   title: string;
   slug: string;
-  category: string;
   description: string;
+  coverImage?: string;
   tags?: string[];
 }
 
@@ -35,6 +47,7 @@ interface Post {
   title: string;
   slug: string;
   excerpt?: string;
+  coverImage?: string;
   publishedAt: string;
   tags?: string[];
 }
@@ -53,9 +66,9 @@ interface Workplace {
 
 interface HomePageClientProps {
   hero?: {
-    badge?: string;
-    headline?: string;
-    subtext?: string;
+    heroBadge?: string;
+    heroHeadline?: string;
+    heroSubtext?: string;
     philosophyQuote?: string;
     philosophyBody?: string;
     philosophyAuthor?: string;
@@ -76,18 +89,17 @@ export default function HomePageClient({
   projects,
   posts,
 }: HomePageClientProps) {
-  const [showSplash, setShowSplash] = useState(false);
-
-  useEffect(() => {
-    const seen = sessionStorage.getItem(SPLASH_KEY);
-    if (!seen) {
-      setShowSplash(true);
-    }
-  }, []);
+  const shouldShowSplash = useSyncExternalStore(
+    subscribeNoop,
+    getSplashSnapshot,
+    getSplashServerSnapshot
+  );
+  const [dismissed, setDismissed] = useState(false);
+  const showSplash = shouldShowSplash && !dismissed;
 
   const handleSplashComplete = () => {
     sessionStorage.setItem(SPLASH_KEY, "1");
-    setShowSplash(false);
+    setDismissed(true);
   };
 
   return (
@@ -96,10 +108,11 @@ export default function HomePageClient({
         {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
       </AnimatePresence>
       <HeroSection
-        badge={hero?.badge}
-        headline={hero?.headline}
-        subtext={hero?.subtext}
+        badge={hero?.heroBadge}
+        headline={hero?.heroHeadline}
+        subtext={hero?.heroSubtext}
       />
+      <WorkplaceCarousel workplaces={hero?.workplaces} />
       <BentoGrid
         skills={about?.skills}
         stats={about?.stats}
@@ -108,11 +121,7 @@ export default function HomePageClient({
         philosophyAuthor={hero?.philosophyAuthor}
       />
       <FeaturedWorkAndPosts projects={projects} posts={posts} />
-      <ProcessAndWorkplaces
-        processSteps={hero?.processSteps}
-        workplaces={hero?.workplaces}
-      />
-      <ContactSection />
+      <ProcessAndContact processSteps={hero?.processSteps} />
     </>
   );
 }

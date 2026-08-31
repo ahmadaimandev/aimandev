@@ -1,3 +1,22 @@
+export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
+  siteName,
+  siteDescription,
+  email,
+  socialLinks[]{
+    label,
+    url
+  }
+}`;
+
+export const CONTACT_QUERY = `*[_type == "contact"][0]{
+  eyebrow,
+  headline,
+  description,
+  isAvailable,
+  availabilityLabel,
+  availabilityMessage
+}`;
+
 export const ABOUT_QUERY = `*[_type == "about"][0]{
   tagline,
   headline,
@@ -38,7 +57,7 @@ export const HOMEPAGE_QUERY = `*[_type == "homepage"][0]{
   workplaces[]{
     name,
     abbr,
-    logo
+    "logo": logo.asset->url
   }
 }`;
 
@@ -57,7 +76,6 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc){
   _id,
   title,
   "slug": slug.current,
-  category,
   description,
   coverImage,
   tags,
@@ -69,7 +87,6 @@ export const PROJECT_BY_SLUG_QUERY = `*[_type == "project" && slug.current == $s
   _id,
   title,
   "slug": slug.current,
-  category,
   description,
   coverImage,
   images,

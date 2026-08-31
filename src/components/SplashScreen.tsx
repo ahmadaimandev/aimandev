@@ -16,7 +16,7 @@ const SHAPES = [
   { id: 6, x: "55%", y: "25%", size: 40 },
 ];
 
-const COLORS = ["#00F2A9", "#008F63", "#E5E5EA", "#00F2A9", "#008F63", "#E5E5EA"];
+const COLORS = ["#5D5FEF", "#33359E", "#E5E5EA", "#5D5FEF", "#33359E", "#E5E5EA"];
 
 export default function SplashScreen({ onComplete }: SplashScreenProps) {
   useEffect(() => {

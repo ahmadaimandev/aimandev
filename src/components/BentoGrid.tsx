@@ -39,8 +39,8 @@ function getSkillsByCategory(
   skills: SkillCategory[],
   category: string
 ): string[] {
-  const found = skills.find(
-    (s) => s.category?.toLowerCase() === category.toLowerCase()
+  const found = skills.find((s) =>
+    s.category?.trim().toLowerCase().includes(category.toLowerCase())
   );
   return found?.items ?? [];
 }
@@ -52,15 +52,18 @@ export default function BentoGrid({
   philosophyBody,
   philosophyAuthor,
 }: BentoGridProps) {
-  const techStack = sanitySkills?.length
+  const techStackItems = sanitySkills?.length
     ? getSkillsByCategory(sanitySkills, "tech")
-    : SKILLS.techStack;
-  const design = sanitySkills?.length
+    : [];
+  const techStack = techStackItems.length > 0 ? techStackItems : SKILLS.techStack;
+  const designItems = sanitySkills?.length
     ? getSkillsByCategory(sanitySkills, "design")
-    : SKILLS.design;
-  const devops = sanitySkills?.length
+    : [];
+  const design = designItems.length > 0 ? designItems : SKILLS.design;
+  const devopsItems = sanitySkills?.length
     ? getSkillsByCategory(sanitySkills, "devops")
-    : SKILLS.devops;
+    : [];
+  const devops = devopsItems.length > 0 ? devopsItems : SKILLS.devops;
   const stats = sanityStats?.length ? sanityStats : STATS;
 
   return (
@@ -111,32 +114,52 @@ export default function BentoGrid({
             </div>
           </motion.div>
 
-          {/* Stats card */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={2}
-            variants={fadeUp}
-            className="bento-card flex flex-col justify-between rounded-2xl bg-mint-light p-8 lg:col-span-5"
-          >
-            <span className="text-xs font-bold uppercase tracking-widest text-mint-dark">
-              Achievements
-            </span>
-            <div className="my-6">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <h2 className="mb-1 text-5xl font-bold text-charcoal">
-                    {stat.number}
-                  </h2>
-                  <p className="font-medium text-charcoal">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-sm text-gray">
-              From SaaS e-commerce apps to creative agency landing pages.
-            </p>
-          </motion.div>
+          {/* Stats + Connect column */}
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={2}
+              variants={fadeUp}
+              className="bento-card flex flex-col gap-6 rounded-2xl bg-mint-light p-8"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-mint-dark">
+                Achievements
+              </span>
+              <div className="text-center">
+                {stats.map((stat) => (
+                  <div key={stat.label}>
+                    <h2 className="mb-1 text-5xl font-bold text-amber-dark">
+                      {stat.number}
+                    </h2>
+                    <p className="font-medium text-charcoal">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-gray text-center">
+                Transforming Ideas Into Functional Solutions
+              </p>
+            </motion.div>
+
+            {/* Focus card */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={2.5}
+              variants={fadeUp}
+              className="bento-card flex flex-1 flex-col justify-between rounded-2xl bg-white-pure p-6"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-gray">
+                Focus
+              </span>
+              <p className="mt-4 text-sm leading-relaxed text-gray">
+                Internal systems, workflow automation, and web experiences —
+                built for institutions that can&apos;t afford downtime.
+              </p>
+            </motion.div>
+          </div>
 
           {/* Tech Stack card */}
           <motion.div

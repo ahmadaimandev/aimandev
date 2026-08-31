@@ -3,6 +3,8 @@ import { ABOUT_QUERY } from "@/lib/queries";
 import { EXPERIENCE, ABOUT_STORY } from "@/lib/constants";
 import AboutPageClient from "@/components/AboutPageClient";
 
+export const revalidate = 60;
+
 interface SanityAbout {
   tagline?: string;
   headline?: string;

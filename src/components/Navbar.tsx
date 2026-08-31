@@ -6,7 +6,12 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, SITE_NAME } from "@/lib/constants";
 
-export default function Navbar() {
+interface NavbarProps {
+  siteName?: string;
+}
+
+export default function Navbar({ siteName }: NavbarProps) {
+  const name = siteName || SITE_NAME;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
@@ -30,13 +35,13 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
         <Link href="/" className="text-xl font-bold text-charcoal">
-          {SITE_NAME.toLowerCase()}
+          {name}
           <span className="text-mint-dark">.</span>
         </Link>
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter((link) => link.href !== "/contact").map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
@@ -49,6 +54,13 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+
+        <Link
+          href="/contact"
+          className="hidden rounded-full border-2 border-charcoal bg-charcoal px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-transparent hover:text-charcoal md:inline-flex"
+        >
+          Let&apos;s Talk
+        </Link>
 
         {/* Mobile hamburger */}
         <button
