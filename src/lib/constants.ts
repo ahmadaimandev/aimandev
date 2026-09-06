@@ -1,6 +1,9 @@
 export const SITE_NAME = "AimanDev";
 export const SITE_DESCRIPTION = "UI/UX Designer & Full-Stack Developer crafting premium digital products.";
-export const EMAIL = "hello@aimandev.dev";
+export const EMAIL = "hello@aimandev.vercel.app";
+export const PHONE = "+60193608709";
+export const ADDRESS = "Wisma MBSA, Persiaran Perbandaran, 40000 Shah Alam, Selangor";
+export const SITE_URL = "https://aimandev.vercel.app";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },

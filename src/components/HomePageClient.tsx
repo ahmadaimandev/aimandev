@@ -20,7 +20,7 @@ function getSplashSnapshot() {
 }
 
 function getSplashServerSnapshot() {
-  return false;
+  return true;
 }
 
 interface SkillCategory {

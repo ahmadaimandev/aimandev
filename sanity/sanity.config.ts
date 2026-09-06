@@ -6,6 +6,7 @@ import { project } from "./schemaTypes/project";
 import { post } from "./schemaTypes/post";
 import { siteSettings } from "./schemaTypes/siteSettings";
 import { contact } from "./schemaTypes/contact";
+import { digitalCard } from "./schemaTypes/digitalCard";
 
 export default defineConfig({
   name: "portfolio",
@@ -14,6 +15,6 @@ export default defineConfig({
   dataset: "production",
   plugins: [structureTool()],
   schema: {
-    types: [about, homepage, project, post, siteSettings, contact],
+    types: [about, homepage, project, post, siteSettings, contact, digitalCard],
   },
 });

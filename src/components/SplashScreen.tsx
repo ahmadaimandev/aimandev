@@ -7,95 +7,65 @@ interface SplashScreenProps {
   onComplete: () => void;
 }
 
-const SHAPES = [
-  { id: 1, x: "15%", y: "20%", size: 60 },
-  { id: 2, x: "75%", y: "15%", size: 45 },
-  { id: 3, x: "50%", y: "50%", size: 70 },
-  { id: 4, x: "25%", y: "70%", size: 50 },
-  { id: 5, x: "80%", y: "65%", size: 55 },
-  { id: 6, x: "55%", y: "25%", size: 40 },
-];
-
-const COLORS = ["#5D5FEF", "#33359E", "#E5E5EA", "#5D5FEF", "#33359E", "#E5E5EA"];
+const NAME = "AimanDev";
+const LETTERS = NAME.split("");
+const LETTER_DELAY = 0.3;
+const LETTER_STAGGER = 0.045;
+const dotStart = LETTER_DELAY + LETTERS.length * LETTER_STAGGER + 0.1;
+const underlineStart = LETTER_DELAY + LETTERS.length * LETTER_STAGGER + 0.3;
 
 export default function SplashScreen({ onComplete }: SplashScreenProps) {
   useEffect(() => {
-    const timer = setTimeout(() => onComplete(), 3200);
+    const timer = setTimeout(() => onComplete(), 2200);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ backgroundColor: "#F8F9FA" }}
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-charcoal"
+      initial={{ clipPath: "circle(150% at 50% 50%)" }}
+      exit={{ clipPath: "circle(0% at 50% 50%)" }}
+      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
     >
-      {SHAPES.map((shape, i) => (
-        <motion.div
-          key={shape.id}
-          className="absolute"
-          style={{
-            width: shape.size,
-            height: shape.size,
-            left: shape.x,
-            top: shape.y,
-          }}
-          initial={{
-            opacity: 0,
-            scale: 0,
-            borderRadius: "50%",
-            backgroundColor: COLORS[i],
-            x: "-50%",
-            y: "-50%",
-          }}
-          animate={{
-            opacity: [0, 1, 1, 1, 0],
-            scale: [0, 1.2, 1, 0.8, 0],
-            borderRadius: ["50%", "50%", "20%", "20%", "50%"],
-            backgroundColor: COLORS,
-            x: [
-              "-50%",
-              "-50%",
-              `calc(-50% + ${(3 - i) * 15}px)`,
-              `calc(-50% + ${(3 - i) * 8}px)`,
-              "-50%",
-            ],
-            y: [
-              "-50%",
-              "-50%",
-              `calc(-50% + ${(2 - i) * 12}px)`,
-              `calc(-50% + ${(2 - i) * 6}px)`,
-              "-50%",
-            ],
-          }}
-          transition={{
-            duration: 3,
-            times: [0, 0.15, 0.45, 0.75, 1],
-            ease: "easeInOut",
-            delay: i * 0.08,
-          }}
-        />
-      ))}
-
+      <style>{`body { overflow: hidden; }`}</style>
+      {/* Wordmark */}
       <motion.div
-        className="absolute text-center"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{
-          opacity: [0, 1, 1, 0],
-          scale: [0.8, 1, 1, 0.9],
-        }}
-        transition={{
-          duration: 3,
-          times: [0, 0.2, 0.75, 1],
-          ease: "easeInOut",
-        }}
+        className="flex flex-col items-center"
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
       >
-        <span className="text-4xl font-bold tracking-tight text-charcoal md:text-5xl">
-          AimanDev
-        </span>
+        <div className="flex">
+          {LETTERS.map((letter, i) => (
+            <motion.span
+              key={i}
+              className="text-5xl font-bold tracking-tight text-white md:text-6xl"
+              initial={{ y: "60%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{
+                duration: 0.5,
+                delay: LETTER_DELAY + i * LETTER_STAGGER,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {letter}
+            </motion.span>
+          ))}
+          <motion.span
+            className="text-5xl font-bold text-amber md:text-6xl"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: [0, 1.4, 1] }}
+            transition={{ duration: 0.4, delay: dotStart }}
+          >
+            .
+          </motion.span>
+        </div>
+        <motion.div
+          className="mt-3 h-[2px] bg-mint"
+          style={{ transformOrigin: "left" }}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.6, delay: underlineStart, ease: "easeOut" }}
+        />
       </motion.div>
     </motion.div>
   );

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://aimandev.dev";
+  const baseUrl = "https://aimandev.vercel.app";
 
   const staticPages = ["", "/about", "/projects", "/blog", "/contact"];
 

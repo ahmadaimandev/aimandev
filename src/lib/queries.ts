@@ -17,6 +17,15 @@ export const CONTACT_QUERY = `*[_type == "contact"][0]{
   availabilityMessage
 }`;
 
+export const DIGITAL_CARD_QUERY = `*[_type == "digitalCard"][0]{
+  name,
+  role,
+  company,
+  phone,
+  whatsappNumber,
+  address
+}`;
+
 export const ABOUT_QUERY = `*[_type == "about"][0]{
   tagline,
   headline,
